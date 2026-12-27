@@ -151,6 +151,11 @@ http://127.0.0.1:5000
 
 This project demonstrates how Apache Hadoop MapReduce can process a large directed network and calculate PageRank scores using distributed computation. The interactive dashboard makes the generated ranking results easier to search, understand and explore.
 
+## Dashboard Screenshot
+![Dashboard](screenshots/dashboard.png)
+
+## Node Search Result
+![Node Search](screenshots/node-4037.png)
 ---
 
 **Project Domain:** Big Data Analytics  
