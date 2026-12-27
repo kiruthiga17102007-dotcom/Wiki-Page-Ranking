@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki Page Ranking Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            color: #20243a;
+        }
+
+        header {
+            background: #202c50;
+            color: white;
+            padding: 30px 8%;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+            color: #d8def0;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .card, .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #18264a12;
+            margin-bottom: 22px;
+        }
+
+        .card h2 {
+            color: #344c9a;
+            font-size: 30px;
+            margin: 8px 0;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ccd2e0;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #344c9a;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #263b80;
+        }
+
+        .result {
+            margin-top: 18px;
+            padding: 15px;
+            background: #edf3ff;
+            border-radius: 8px;
+        }
+
+        .not-found {
+            color: #b42318;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5e8ef;
+        }
+
+        th {
+            background: #f0f3fa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #687087;
+        }
+
+        @media (max-width: 500px) {
+            .search-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Wiki Page Ranking</h1>
+    <p>Big Data Analytics | Hadoop MapReduce Project</p>
+</header>
+
+<main>
+
+    <section class="stats">
+        <div class="card">
+            <p>Total Nodes</p>
+            <h2>{{ total_nodes }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Algorithm</p>
+            <h2>PageRank</h2>
+        </div>
+
+        <div class="card">
+            <p>Iterations</p>
+            <h2>10</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Search a Node</h2>
+        <p>Enter a node ID to find its PageRank score and position.</p>
+
+        <form method="POST" class="search-form">
+            <input
+                type="text"
+                name="node_id"
+                placeholder="Example: 4037"
+                value="{{ query }}"
+                required
+            >
+            <button type="submit">Search Rank</button>
+        </form>
+
+        {% if search_result %}
+        <div class="result">
+            <h3>Node Found!</h3>
+            <p><strong>Node ID:</strong> {{ search_result.node }}</p>
+            <p><strong>PageRank Score:</strong> {{ "%.12f"|format(search_result.score) }}</p>
+            <p><strong>Rank Position:</strong> {{ search_result.position }}</p>
+        </div>
+        {% elif query %}
+        <div class="result not-found">
+            Node ID {{ query }} was not found in the dataset.
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>Top 10 Ranked Nodes</h2>
+
+        <table>
+            <tr>
+                <th>Rank</th>
+                <th>Node ID</th>
+                <th>PageRank Score</th>
+            </tr>
+
+            {% for item in top10 %}
+            <tr>
+                <td>{{ item.position }}</td>
+                <td>{{ item.node }}</td>
+                <td>{{ "%.12f"|format(item.score) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+</main>
+
+<footer>
+    Wiki Page Ranking | Powered by Hadoop MapReduce
+</footer>
+
+</body>
+</html>
